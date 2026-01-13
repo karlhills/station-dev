@@ -1,0 +1,25 @@
+{
+  "name": "station",
+  "private": true,
+  "version": "0.1.0",
+  "bin": {
+    "station": "bin/station.js"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,ui -c cyan,magenta \"npm run dev -w apps/server\" \"npm run dev -w apps/ui\"",
+    "build": "npm run build -w apps/ui && npm run build -w apps/server",
+    "start": "npm run start -w apps/server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.9.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^9.9.0",
+    "eslint-plugin-react": "^7.35.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "prettier": "^3.3.3",
+    "typescript-eslint": "^8.3.0"
+  }
+}
